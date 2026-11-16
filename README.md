@@ -27,7 +27,7 @@ Then add the dependency:
 
 ```groovy
 dependencies {
-    implementation("com.github.AmirBahadorAmiri:QuickMail:1.1.0")
+    implementation("com.github.AmirBahadorAmiri:QuickMail:1.1.1")
 }
 ```
 
@@ -178,7 +178,7 @@ QuickMail.withAccount(config)
 
 ## 🔍 What the wrapper does for you
 
-- **SMTP preset** — `smtp.gmail.com`, port `465`, SSL, `TLSv1.2`, with optional custom host/port/STARTTLS.
+- **SMTP preset** — `smtp.gmail.com`, port `465`, SSL, `TLSv1.3`/`TLSv1.2`, with optional custom host/port/STARTTLS.
 - **Off the main thread** — an `ExecutorService` runs the SMTP work; callbacks are delivered on the main thread through a `Handler`.
 - **Concurrent sends** — cached thread pool, so parallel mails don't queue behind each other.
 - **Auto HTML** — if the body looks like HTML, the content type switches to `text/html`; `withHtmlBody` forces it.

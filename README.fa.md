@@ -27,7 +27,7 @@ allprojects {
 
 ```groovy
 dependencies {
-    implementation("com.github.AmirBahadorAmiri:QuickMail:1.1.0")
+    implementation("com.github.AmirBahadorAmiri:QuickMail:1.1.1")
 }
 ```
 
@@ -178,7 +178,7 @@ QuickMail.withAccount(config)
 
 ## 🔍 این wrapper چه کاری برایت انجام می‌دهد
 
-- **تنظیم آماده SMTP** — `smtp.gmail.com`، پورت `465`، SSL و `TLSv1.2`، با امکان تغییر host/port/STARTTLS.
+- **تنظیم آماده SMTP** — `smtp.gmail.com`، پورت `465`، SSL و `TLSv1.3`/`TLSv1.2`، با امکان تغییر host/port/STARTTLS.
 - **خارج از نخ اصلی** — کار SMTP روی یک `ExecutorService` انجام می‌شود؛ callbackها با `Handler` روی نخ اصلی تحویل داده می‌شوند.
 - **ارسال هم‌زمان** — thread pool از نوع cached، پس ایمیل‌های موازی پشت سر هم صف نمی‌شوند.
 - **تشخیص خودکار HTML** — اگر متن بدنه شبیه HTML باشد، نوع محتوا به `text/html` تغییر می‌کند؛ `withHtmlBody` آن را اجباری می‌کند.

@@ -127,19 +127,6 @@ public class QuickMail {
         return this;
     }
 
-    /**
-     * @deprecated ambiguous by design, it accepted both a name and an address.
-     * Use {@link #withSenderName(String)} or {@link #withSenderAddress(String)} instead.
-     */
-    @Deprecated
-    public QuickMail withSender(String sender) {
-        if (sender != null && sender.indexOf('@') >= 0)
-            this.senderAddress = sender;
-        else
-            this.senderName = sender;
-        return this;
-    }
-
     /** Attaches a file to the mail. Can be called multiple times. The file must be readable when send() is called. */
     public QuickMail withAttachment(String filePath) {
         attachments.add(Attachment.fromFile(new File(filePath)));
@@ -211,14 +198,6 @@ public class QuickMail {
     public QuickMail withListener(QuickMailListener listener) {
         this.listener = listener;
         return this;
-    }
-
-    /**
-     * @deprecated typo in the original API. Use {@link #withListener(QuickMailListener)} instead.
-     */
-    @Deprecated
-    public QuickMail withListenner(QuickMailListener listener) {
-        return withListener(listener);
     }
 
     /** Checks that everything needed to send the mail is set and valid. Throws when something is missing. */
