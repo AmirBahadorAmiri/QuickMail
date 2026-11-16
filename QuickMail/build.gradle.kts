@@ -1,8 +1,9 @@
 group = "com.amirbahadoramiri"
-version = "1.1.1"
+version = "1.1.2"
 
 plugins {
     alias(libs.plugins.android.library)
+    id("maven-publish")
 }
 
 android {
@@ -31,6 +32,19 @@ android {
 }
 
 dependencies {
-    implementation("com.sun.mail:android-mail:1.6.8")
-    implementation("com.sun.mail:android-activation:1.6.8")
+    api("com.sun.mail:android-mail:1.6.8")
+    api("com.sun.mail:android-activation:1.6.8")
+}
+
+afterEvaluate {
+    publishing {
+        publications {
+            create<MavenPublication>("release") {
+                groupId = "com.github.AmirBahadorAmiri"
+                artifactId = "QuickMail"
+                version = "1.1.2"
+                from(components["release"])
+            }
+        }
+    }
 }
